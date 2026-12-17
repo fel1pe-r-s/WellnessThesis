@@ -1,0 +1,143 @@
+:root {
+  color-scheme: light;
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-navy: #0b1623;
+  --color-navy-elevated: #122133;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-accent: #569e14;
+  --color-accent-bright: #65c914;
+  --color-accent-hover: #46830f;
+  --color-border: #e2e8f0;
+  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', Times, serif;
+  --max-width: 72ch;
+  --wide-width: 72rem;
+  --radius: 0.75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+  border-radius: var(--radius);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--color-accent-hover);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-navy);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  line-height: 1.25;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+  margin-block: 0 1rem;
+}
+
+h2 {
+  font-size: clamp(1.3rem, 1.1rem + 0.65vw, 1.65rem);
+  margin-block: 2rem 0.75rem;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--wide-width);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.page-shell {
+  padding-block: 2.5rem 4rem;
+}
+
+.prose {
+  max-width: var(--max-width);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.eyebrow-pill {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: var(--color-accent);
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

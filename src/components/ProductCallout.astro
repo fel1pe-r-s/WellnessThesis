@@ -1,0 +1,141 @@
+---
+import { urlFor } from '../lib/sanity';
+import type { ProductCalloutBlock, SanityImage } from '../lib/schemas';
+
+export interface Props {
+  node?: ProductCalloutBlock;
+  name?: string;
+  url?: string;
+  image?: SanityImage | null;
+  description?: string | null;
+  price?: string | null;
+  ctaLabel?: string;
+}
+
+const { node, ctaLabel = 'Check availability' } = Astro.props;
+const name = node?.name ?? Astro.props.name ?? 'Recommended Product';
+const url = node?.url ?? Astro.props.url ?? '#';
+const image = node?.image ?? Astro.props.image;
+const description = node?.description ?? Astro.props.description;
+const price = node?.price ?? Astro.props.price;
+
+const imageUrl = image?.asset?._ref
+  ? urlFor(image).width(320).height(320).fit('max').auto('format').url()
+  : null;
+---
+
+<aside class="product-callout" aria-label={`Recommended product: ${name}`}>
+  {
+    imageUrl && (
+      <div class="product-callout__media">
+        <img
+          src={imageUrl}
+          alt={image?.alt ?? name}
+          width="160"
+          height="160"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    )
+  }
+  <div class="product-callout__body">
+    <div class="product-callout__header">
+      <p class="product-callout__eyebrow">Editor's Pick</p>
+      {price && <span class="product-callout__price">{price}</span>}
+    </div>
+    <h3 class="product-callout__title">{name}</h3>
+    {description && <p class="product-callout__desc">{description}</p>}
+    <a
+      class="product-callout__cta"
+      href={url}
+      target="_blank"
+      rel="sponsored noopener noreferrer"
+    >
+      {ctaLabel}
+    </a>
+  </div>
+</aside>
+
+<style>
+  .product-callout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    align-items: center;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-accent);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-block: 1.75rem;
+  }
+
+  .product-callout__media {
+    flex: 0 0 auto;
+  }
+
+  .product-callout__media img {
+    display: block;
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: calc(var(--radius) * 0.75);
+    background-color: var(--color-surface-muted);
+  }
+
+  .product-callout__body {
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+
+  .product-callout__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .product-callout__eyebrow {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .product-callout__price {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .product-callout__title {
+    margin: 0 0 0.4rem;
+    font-size: 1.15rem;
+  }
+
+  .product-callout__desc {
+    margin: 0 0 0.9rem;
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+  }
+
+  .product-callout__cta {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius);
+  }
+
+  .product-callout__cta:hover {
+    background-color: var(--color-accent-hover);
+    color: #ffffff;
+  }
+</style>

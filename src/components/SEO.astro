@@ -1,0 +1,40 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogType = 'website',
+  ogImage,
+  noindex = false,
+} = Astro.props;
+
+const siteName = 'WellnessThesis';
+const baseUrl = Astro.site ?? Astro.url;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, baseUrl).href;
+const resolvedOgImage = ogImage
+  ? new URL(ogImage, baseUrl).href
+  : undefined;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Open Graph -->
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+{resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}

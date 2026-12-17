@@ -1,0 +1,689 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
+import { getAllPosts, urlFor } from '../lib/sanity';
+
+const posts = await getAllPosts();
+const featuredPost = posts.find((post) => post.isFeatured) ?? posts[0];
+const remainingPosts = featuredPost
+  ? posts.filter((post) => post._id !== featuredPost._id)
+  : [];
+
+const formatDate = (iso?: string | null) =>
+  iso
+    ? new Intl.DateTimeFormat('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      }).format(new Date(iso))
+    : null;
+
+const featuredImageUrl = featuredPost?.mainImage?.asset?._ref
+  ? urlFor(featuredPost.mainImage)
+      .width(960)
+      .height(640)
+      .fit('crop')
+      .auto('format')
+      .url()
+  : null;
+---
+
+<BaseLayout
+  title="WellnessThesis — Evidence-Informed Wellness, Fitness & Nutrition"
+  description="Practical, research-backed guides on nutrition, fitness, metabolic health, and everyday wellness."
+>
+  <!-- 1. Featured Hero Card -->
+  {
+    featuredPost && (
+      <section class="hero-section">
+        <div class="container">
+          <article class="hero-card">
+            <div class="hero-card__media">
+              <span class="eyebrow-pill hero-badge">Featured Insight</span>
+              {featuredImageUrl && (
+                <a href={`/post/${featuredPost.slug}`}>
+                  <img
+                    src={featuredImageUrl}
+                    alt={featuredPost.mainImage?.alt ?? featuredPost.title}
+                    width="960"
+                    height="640"
+                    loading="eager"
+                    decoding="async"
+                    fetchpriority="high"
+                  />
+                </a>
+              )}
+            </div>
+            <div class="hero-card__body">
+              <div class="meta-line">
+                {featuredPost.categories[0] && (
+                  <span class="meta-category">
+                    {featuredPost.categories[0].title}
+                  </span>
+                )}
+                {featuredPost.publishedAt && (
+                  <time datetime={featuredPost.publishedAt}>
+                    {formatDate(featuredPost.publishedAt)}
+                  </time>
+                )}
+              </div>
+              <h1>
+                <a href={`/post/${featuredPost.slug}`}>{featuredPost.title}</a>
+              </h1>
+              {featuredPost.excerpt && (
+                <p class="hero-excerpt">{featuredPost.excerpt}</p>
+              )}
+              <a class="hero-cta" href={`/post/${featuredPost.slug}`}>
+                Read Full Research &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 2. Dark "Curated Solutions" Band (prepared for Amazon Associates products) -->
+  <section class="curated-band" aria-labelledby="curated-heading">
+    <div class="container">
+      <div class="curated-header">
+        <div>
+          <p class="curated-eyebrow">Amazon Selection</p>
+          <h2 id="curated-heading" class="curated-title">
+            CURATED <span>SOLUTIONS</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="curated-grid">
+        <article class="curated-card curated-card--empty">
+          <span class="curated-card__tag">Amazon Associates</span>
+          <h3>Recommended Wellness &amp; Fitness Gear</h3>
+          <p>
+            Our curated Amazon product recommendations are being updated.
+            Every item featured here or inside our research articles is selected
+            independently and linked through Amazon.com.
+          </p>
+          <a class="curated-card__btn" href="/affiliate-disclosure">
+            View Affiliate Policy &rarr;
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Recent Insights + Sidebar -->
+  <section
+    id="recent-insights"
+    class="insights-section"
+    aria-labelledby="insights-heading"
+  >
+    <div class="container insights-layout">
+      <div class="insights-main">
+        <div class="section-head">
+          <h2 id="insights-heading">Recent Insights</h2>
+          <span class="section-pill">Latest Research</span>
+        </div>
+
+        {
+          remainingPosts.length === 0 ? (
+            <p class="muted">More research articles coming soon.</p>
+          ) : (
+            <ul class="post-grid">
+              {remainingPosts.map((post) => {
+                const thumbUrl = post.mainImage?.asset?._ref
+                  ? urlFor(post.mainImage)
+                      .width(640)
+                      .height(400)
+                      .fit('crop')
+                      .auto('format')
+                      .url()
+                  : null;
+                return (
+                  <li class="post-card">
+                    {thumbUrl && (
+                      <a href={`/post/${post.slug}`} class="post-card__media">
+                        <img
+                          src={thumbUrl}
+                          alt={post.mainImage?.alt ?? post.title}
+                          width="640"
+                          height="400"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </a>
+                    )}
+                    <div class="post-card__body">
+                      <div class="meta-line">
+                        {post.categories[0] && (
+                          <span class="meta-category">
+                            {post.categories[0].title}
+                          </span>
+                        )}
+                        {post.publishedAt && (
+                          <time datetime={post.publishedAt}>
+                            {formatDate(post.publishedAt)}
+                          </time>
+                        )}
+                      </div>
+                      <h3>
+                        <a href={`/post/${post.slug}`}>{post.title}</a>
+                      </h3>
+                      {post.excerpt && (
+                        <p class="post-card__excerpt">{post.excerpt}</p>
+                      )}
+                      <a class="explore-link" href={`/post/${post.slug}`}>
+                        Explore More &rarr;
+                      </a>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )
+        }
+
+        <div class="continue-wrap">
+          <a class="continue-btn" href="/about">
+            Continue Exploration &darr;
+          </a>
+        </div>
+
+        <div class="home-disclosure">
+          <AffiliateDisclosure variant="banner" />
+        </div>
+      </div>
+
+      <aside class="insights-sidebar" aria-label="Sidebar">
+        <div class="sidebar-spotlight">
+          <span class="eyebrow-pill">Amazon Associates</span>
+          <h3>Evidence-Based Essentials</h3>
+          <p>
+            WellnessThesis participates in the Amazon Associates Program. When
+            we recommend supplements or gear inside our guides, links go
+            directly to Amazon.com.
+          </p>
+          <a class="sidebar-spotlight__cta" href="/affiliate-disclosure">
+            How We Review &amp; Disclose
+          </a>
+        </div>
+
+        <div class="sidebar-recent">
+          <h3>Recent Insights</h3>
+          <ul class="sidebar-list">
+            {
+              posts.slice(0, 5).map((post) => {
+                const miniUrl = post.mainImage?.asset?._ref
+                  ? urlFor(post.mainImage)
+                      .width(120)
+                      .height(120)
+                      .fit('crop')
+                      .auto('format')
+                      .url()
+                  : null;
+                return (
+                  <li>
+                    <a href={`/post/${post.slug}`}>
+                      {miniUrl && (
+                        <img
+                          src={miniUrl}
+                          alt=""
+                          width="56"
+                          height="56"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      )}
+                      <span>{post.title}</span>
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero-section {
+    padding-block: 2rem 2.5rem;
+  }
+
+  .hero-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 52rem) {
+    .hero-card {
+      grid-template-columns: 1.15fr 1fr;
+    }
+  }
+
+  .hero-card__media {
+    position: relative;
+    min-height: 15rem;
+    background-color: var(--color-surface-muted);
+  }
+
+  .hero-card__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 2;
+  }
+
+  .hero-card__body {
+    padding: 1.75rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .hero-card__body h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+  }
+
+  .hero-card__body h1 a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .hero-card__body h1 a:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .hero-excerpt {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.96rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .hero-cta {
+    align-self: flex-start;
+    margin-top: 0.35rem;
+    background-color: var(--color-navy);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.75rem 1.35rem;
+    border-radius: 999px;
+  }
+
+  .hero-cta:hover {
+    background-color: var(--color-accent-hover);
+    color: #ffffff;
+  }
+
+  /* Meta line */
+  .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .meta-category {
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-accent-hover);
+  }
+
+  /* Dark Curated Solutions Band */
+  .curated-band {
+    background-color: var(--color-navy);
+    color: #e2e8f0;
+    padding-block: 3rem;
+  }
+
+  .curated-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+
+  .curated-eyebrow {
+    margin: 0 0 0.25rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-bright);
+  }
+
+  .curated-title {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  .curated-title span {
+    color: var(--color-accent-bright);
+  }
+
+  .curated-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1.25rem;
+  }
+
+  .curated-card {
+    background-color: var(--color-navy-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .curated-card__tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent-bright);
+  }
+
+  .curated-card h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.15rem;
+  }
+
+  .curated-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+  }
+
+  .curated-card__btn {
+    align-self: flex-start;
+    margin-top: 0.35rem;
+    background-color: #ffffff;
+    color: var(--color-navy);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+  }
+
+  .curated-card__btn:hover {
+    background-color: var(--color-accent-bright);
+    color: var(--color-navy);
+  }
+
+  /* Recent Insights + Sidebar */
+  .insights-section {
+    padding-block: 3rem 4rem;
+  }
+
+  .insights-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  @media (min-width: 56rem) {
+    .insights-layout {
+      grid-template-columns: minmax(0, 2.1fr) minmax(17rem, 1fr);
+    }
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .section-pill {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent-hover);
+    background-color: #ecfccb;
+    border: 1px solid #d9f99d;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+  }
+
+  .post-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+    gap: 1.5rem;
+  }
+
+  .post-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .post-card__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .post-card__body {
+    padding: 1.15rem 1.2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    flex: 1;
+  }
+
+  .post-card__body h3 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+
+  .post-card__body h3 a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .post-card__body h3 a:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .post-card__excerpt {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .explore-link {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-text);
+  }
+
+  .explore-link:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .continue-wrap {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  .continue-btn {
+    display: inline-block;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.7rem 1.35rem;
+    border-radius: 999px;
+  }
+
+  .continue-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent-hover);
+  }
+
+  .home-disclosure {
+    margin-top: 2rem;
+  }
+
+  /* Sidebar */
+  .insights-sidebar {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .sidebar-spotlight {
+    background: linear-gradient(160deg, #0b1623 0%, #13293d 100%);
+    color: #e2e8f0;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+    align-items: center;
+  }
+
+  .sidebar-spotlight h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.15rem;
+  }
+
+  .sidebar-spotlight p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+  }
+
+  .sidebar-spotlight__cta {
+    margin-top: 0.25rem;
+    display: inline-block;
+    width: 100%;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.65rem 1rem;
+    border-radius: 999px;
+  }
+
+  .sidebar-spotlight__cta:hover {
+    background-color: var(--color-accent-hover);
+    color: #ffffff;
+  }
+
+  .sidebar-recent {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .sidebar-recent h3 {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+  }
+
+  .sidebar-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .sidebar-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--color-text);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .sidebar-list a:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .sidebar-list img {
+    flex: 0 0 auto;
+    width: 56px;
+    height: 56px;
+    border-radius: 0.45rem;
+    object-fit: cover;
+  }
+</style>

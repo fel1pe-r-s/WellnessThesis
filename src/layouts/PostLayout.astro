@@ -1,0 +1,175 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
+import { urlFor } from '../lib/sanity';
+import type { Category, SanityImage } from '../lib/schemas';
+
+export interface Props {
+  title: string;
+  description: string;
+  publishedAt?: string | null;
+  categories?: Category[];
+  mainImage?: SanityImage | null;
+  hasAffiliateProducts?: boolean;
+}
+
+const {
+  title,
+  description,
+  publishedAt,
+  categories = [],
+  mainImage,
+  hasAffiliateProducts = false,
+} = Astro.props;
+
+const formattedDate = publishedAt
+  ? new Intl.DateTimeFormat('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    }).format(new Date(publishedAt))
+  : null;
+
+const heroImageUrl = mainImage?.asset?._ref
+  ? urlFor(mainImage).width(1200).fit('max').auto('format').url()
+  : null;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  mainEntityOfPage: canonicalUrl,
+  ...(publishedAt ? { datePublished: publishedAt } : {}),
+  ...(heroImageUrl ? { image: [heroImageUrl] } : {}),
+  publisher: {
+    '@type': 'Organization',
+    name: 'WellnessThesis',
+    url: (Astro.site ?? Astro.url).origin,
+  },
+};
+---
+
+<BaseLayout
+  title={`${title} | WellnessThesis`}
+  description={description}
+  ogType="article"
+  ogImage={heroImageUrl ?? undefined}
+>
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(articleJsonLd)}
+  />
+
+  <div class="container page-shell">
+    <article class="prose post-article">
+      <header class="post-header">
+        {
+          categories.length > 0 && (
+            <ul class="post-categories" aria-label="Categories">
+              {categories.map((cat) => (
+                <li class="post-category">{cat.title}</li>
+              ))}
+            </ul>
+          )
+        }
+        <h1>{title}</h1>
+        {
+          formattedDate && publishedAt && (
+            <p class="post-meta">
+              Published on <time datetime={publishedAt}>{formattedDate}</time>
+            </p>
+          )
+        }
+      </header>
+
+      {hasAffiliateProducts && <AffiliateDisclosure variant="compact" />}
+
+      {
+        heroImageUrl && (
+          <figure class="post-hero">
+            <img
+              src={heroImageUrl}
+              alt={mainImage?.alt ?? title}
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </figure>
+        )
+      }
+
+      <div class="post-body">
+        <slot />
+      </div>
+
+      <nav class="post-back" aria-label="Article navigation">
+        <a href="/">&larr; Back to all articles</a>
+      </nav>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .post-header {
+    margin-bottom: 1.25rem;
+  }
+
+  .post-categories {
+    list-style: none;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .post-category {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent-hover);
+    background-color: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+  }
+
+  .post-meta {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+  }
+
+  .post-hero {
+    margin: 1.5rem 0 2rem;
+  }
+
+  .post-hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  .post-body :global(h2) {
+    margin-top: 2.25rem;
+  }
+
+  .post-body :global(blockquote) {
+    margin-inline: 0;
+    padding: 0.5rem 1rem;
+    border-left: 3px solid var(--color-border);
+    color: var(--color-text-muted);
+  }
+
+  .post-back {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+</style>

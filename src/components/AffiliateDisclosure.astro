@@ -1,0 +1,60 @@
+---
+export interface Props {
+  variant?: 'inline' | 'banner' | 'compact';
+  showLink?: boolean;
+}
+
+const { variant = 'inline', showLink = true } = Astro.props;
+---
+
+<aside
+  class:list={['disclosure', `disclosure--${variant}`]}
+  aria-label="Affiliate disclosure"
+>
+  <p>
+    <strong>Affiliate Disclosure:</strong> WellnessThesis is a participant in
+    the Amazon Services LLC Associates Program, an affiliate advertising program
+    designed to provide a means for sites to earn advertising fees by
+    advertising and linking to Amazon.com. As an Amazon Associate, we earn from
+    qualifying purchases at no additional cost to you.
+    {
+      showLink && (
+        <>
+          {' '}
+          <a href="/affiliate-disclosure">Read our full affiliate disclosure</a>.
+        </>
+      )
+    }
+  </p>
+</aside>
+
+<style>
+  .disclosure {
+    background-color: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-accent);
+    border-radius: calc(var(--radius) * 0.75);
+    padding: 0.9rem 1.1rem;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin-block: 1.25rem;
+  }
+
+  .disclosure--compact {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.84rem;
+    margin-block: 0.75rem;
+  }
+
+  .disclosure--banner {
+    background-color: var(--color-surface);
+  }
+
+  .disclosure p {
+    margin: 0;
+  }
+
+  .disclosure strong {
+    color: var(--color-text);
+  }
+</style>

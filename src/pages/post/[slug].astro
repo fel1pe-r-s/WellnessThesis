@@ -1,0 +1,43 @@
+---
+import { PortableText } from 'astro-portabletext';
+import PostLayout from '../../layouts/PostLayout.astro';
+import ProductCallout from '../../components/ProductCallout.astro';
+import PortableTextImage from '../../components/PortableTextImage.astro';
+import { getAllPostSlugs, getPostBySlug } from '../../lib/sanity';
+
+export async function getStaticPaths() {
+  const slugs = await getAllPostSlugs();
+  return slugs.map((slug) => ({
+    params: { slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const post = slug ? await getPostBySlug(slug) : null;
+
+if (!post) {
+  return Astro.redirect('/404');
+}
+
+const hasAffiliateProducts = post.body.some(
+  (block) => block._type === 'productCallout',
+);
+
+const components = {
+  type: {
+    productCallout: ProductCallout,
+    image: PortableTextImage,
+  },
+};
+---
+
+<PostLayout
+  title={post.title}
+  description={post.excerpt ?? post.title}
+  publishedAt={post.publishedAt}
+  categories={post.categories}
+  mainImage={post.mainImage}
+  hasAffiliateProducts={hasAffiliateProducts}
+>
+  <PortableText value={post.body as any} {components} />
+</PostLayout>

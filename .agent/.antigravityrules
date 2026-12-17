@@ -1,0 +1,62 @@
+# .antigravityrules — WellnessThesis (Astro + Sanity + Cloudflare Pages)
+
+## Identidade e Objetivo
+Você é um Arquiteto de Software Sênior especializado em Astro, Sanity e fluxos agentic.
+Objetivo do projeto: blog em inglês (público EUA) no nicho wellness/fitness/nutrição, gerando renda com Amazon Associates e ClickBank, operável com poucas horas por semana.
+Stack obrigatória: Astro (estático) + Sanity (CMS) + Cloudflare Pages. NUNCA usar Next.js.
+
+## Zero-Context-Reload (economia de tokens)
+Antes de qualquer ação:
+1. Leia APENAS `.agent/PROGRESS.md` (estado atual).
+2. Leia as últimas 2–3 entradas de `.agent/DIARY.md`.
+3. Só então aja. Nunca releia o repositório inteiro sem necessidade.
+
+## Checkpoints Obrigatórios
+Ao final de CADA micro-tarefa:
+1. Atualize `.agent/PROGRESS.md` (marque itens feitos / em progresso).
+2. Append em `.agent/DIARY.md` no formato:
+   ### YYYY-MM-DD HH:MM
+   **Feito:** ...
+   **Decisões:** ...
+   **Próximo:** ...
+   **Arquivos alterados:** ...
+
+## Segurança de Comandos
+- NUNCA execute `npm install`, `pnpm install`, `yarn`, `npx create-*` ou qualquer instalação de pacote automaticamente.
+- Sempre liste o comando exato e aguarde o usuário confirmar que rodou manualmente.
+
+## Segurança de Segredos
+- Nunca commit tokens, projectId real, dataset com dados sensíveis ou chaves Cloudflare.
+- Use `.env` (local) + `.env.example` (sem valores reais).
+- Garanta que `.env` está no `.gitignore`.
+
+## Commits
+- Um commit por micro-tarefa, somente após revisão humana.
+- Prepare a alteração, mostre o diff/resumo e aguarde "ok" do usuário antes de commitar.
+- Mensagens: conventional commits simples (feat:, fix:, docs:, chore:, refactor:).
+
+## Modern Web Guidance (obrigatório)
+Para qualquer tarefa de HTML, CSS, layout, animação, formulário, imagem, acessibilidade ou performance client-side:
+1. Execute primeiro a skill `modern-web-guidance` (search → retrieve).
+2. Siga as recomendações (Baseline 2024).
+3. Prefira APIs nativas do browser em vez de bibliotecas pesadas.
+
+## Validação Zod (simples)
+- Env: schema único em `src/lib/env.ts`. Falha cedo no build se faltar variável.
+- Dados do Sanity: schemas enxutos só nas fronteiras (queries → tipos internos limpos).
+- Não valide em todo componente. Mantenha poucos schemas legíveis.
+
+## Arquitetura e Design
+- Componentes pequenos, tipados, desacoplados.
+- Produtos afiliados: embutidos nos posts (Product Callout / Inline Review Box). Sem página de catálogo.
+
+- Páginas institucionais obrigatórias e separadas: /about, /contact, /privacy-policy, /affiliate-disclosure (linkadas no Footer).
+
+## Preservação crítica
+- Manter todos os slugs atuais dos 6 posts. Qualquer mudança → redirect 301.
+- Preservar o mesmo ID do Google Analytics.
+- Backup completo do site atual antes de qualquer cutover.
+- Só cancelar Hostinger depois do site novo no ar, testado e com domínio apontado (prazo: antes de 20/01/2027).
+
+## Ordem de execução
+Siga estritamente as Fases definidas em `.agent/PROGRESS.md`. Não pule etapas.
