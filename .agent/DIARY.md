@@ -250,3 +250,11 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 - Manter `/sitemap.xml` como endpoint Astro dedicado além do `@astrojs/sitemap` (`sitemap-index.xml`) para garantir 200 em ambos os caminhos.
 **Próximo:** Usuário validar `npm run build`, reimportar os posts limpos no Sanity (ou editar os 4 posts no Studio para remover menções a Mitolyn/dosagem), testar os endpoints no deploy `workers.dev` e aprovar o commit.
 **Arquivos alterados:** `src/components/Header.astro`, `src/components/Footer.astro`, `src/components/AffiliateDisclosure.astro`, `src/components/ProductCallout.astro`, `src/layouts/PostLayout.astro`, `src/pages/index.astro`, `src/pages/about.astro`, `src/pages/contact.astro`, `src/pages/privacy-policy.astro`, `src/pages/affiliate-disclosure.astro`, `src/pages/sitemap.xml.ts`, `public/robots.txt`, `public/_redirects`, `scripts/migrate-wp.mjs`, `.agent/DIARY.md`.
+
+
+### 2026-12-24 22:59
+**Feito:** Regenerado `scripts/.tmp/migration.ndjson` a partir de `scripts/.tmp/wp-snapshot.json` com todos os blocos contendo `mitolyn` ou `clickbank.net` removidos dos 4 posts (`hasMitolyn: false`, `doseMatch: null` em todos os 6 posts).
+**Decisões:** 
+- Gerar o NDJSON limpo offline a partir do snapshot local para que o usuário precise apenas rodar o `sanity dataset import`.
+**Próximo:** Usuário rodar `npx sanity dataset import ../scripts/.tmp/migration.ndjson --dataset production --replace` em `studio/` para atualizar os posts na nuvem do Sanity.
+**Arquivos alterados:** `scripts/.tmp/migration.ndjson`, `.agent/DIARY.md`.
