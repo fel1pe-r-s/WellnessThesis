@@ -1,7 +1,7 @@
 # WellnessThesis — Progresso (Astro + Sanity + Cloudflare Pages)
 
-**Última atualização:** 2026-12-16  
-**Status geral:** Fase 1 concluída — iniciando Fase 2  
+**Última atualização:** 2026-12-24  
+**Status geral:** Fase 2 validada — iniciando Fase 3 (Deploy Cloudflare Pages)  
 **Prazo crítico:** Migração completa e testada antes de 20/01/2027
 
 ---
@@ -26,7 +26,7 @@
 - [x] Novo layout de post com Product Callout / Inline Review Box (`ProductCallout.astro`, `PortableTextImage.astro`, `PostLayout.astro`, `post/[slug].astro`)
 - [x] Home com listagem dinâmica + disclosure (destaque Mitolyn removido por decisão do usuário)
 - [ ] Webhook Sanity → Cloudflare Pages (rebuild automático)
-- [ ] Validar build com dados reais
+- [x] Validar build com dados reais
 
 ## Fase 3 — Deploy + Domínio + Cutover
 - [ ] Deploy no Cloudflare Pages (endereço temporário)

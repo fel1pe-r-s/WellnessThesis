@@ -38,6 +38,13 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 **Próximo:** Usuário rodar `npm run build` e `npm run dev` para validar o visual completo e os 6 posts, e configurar o webhook Sanity → Cloudflare Pages.
 **Arquivos alterados:** `public/assets/logo-icon.png`, `public/favicon.png`, `src/components/Header.astro`, `src/components/Footer.astro`, `src/layouts/BaseLayout.astro`, `.agent/DIARY.md`.
 
+### 2026-12-24 21:32
+**Feito:** Build com dados reais confirmado pelo usuário e marcado em `PROGRESS.md`. Iniciando Fase 3 (Deploy no Cloudflare Pages + Webhook Sanity → Cloudflare Pages).
+**Decisões:** 
+- Configurar Deploy Hook no Cloudflare Pages assim que o projeto for criado para fechar também o webhook automático do Sanity.
+**Próximo:** Usuário revisar e aprovar commit/push para o repositório Git, criar o projeto no Cloudflare Pages (`npm run build`, saída `dist`, `NODE_VERSION=22` + variáveis `PUBLIC_*`) e gerar o Deploy Hook para o webhook do Sanity.
+**Arquivos alterados:** `.agent/PROGRESS.md`, `.agent/DIARY.md`.
+
 ### 2026-12-16 14:09
 **Feito:** Concluída a implementação dos itens 3 a 10 da Fase 1: estrutura de pastas (`src/components/ui/`, `src/layouts/`, `src/lib/`, `src/pages/`, `src/styles/`, `public/assets/`), `src/lib/env.ts` com validação Zod (`PUBLIC_SANITY_PROJECT_ID`, `PUBLIC_SANITY_DATASET`, `PUBLIC_GA_MEASUREMENT_ID`), `.env.example`, `.gitignore` atualizado (`.env`, `.env.*`, `!.env.example`, `/dist`, `/.astro/`), `package.json` renomeado para `wellness-thesis`, `astro.config.mjs` com `@astrojs/sitemap` (`site: 'https://wellnessthesis.com'`), `public/robots.txt`, `src/styles/global.css`, `src/components/SEO.astro`, `src/components/Header.astro`, `src/components/Footer.astro`, `src/components/AffiliateDisclosure.astro`, `src/layouts/BaseLayout.astro`, atualização de `src/pages/index.astro` e criação das 4 páginas institucionais (`/about`, `/contact`, `/privacy-policy`, `/affiliate-disclosure`). Testado `src/lib/env.ts` diretamente em Node (falha sem variáveis obrigatórias e passa com variáveis válidas) e `git check-ignore` para `.env`/`.env.local`/`.env.example`.
 **Decisões:** 
@@ -69,6 +76,13 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 - Usar apenas o ícone sem texto (3ª imagem) junto ao wordmark `WellnessThesis` em texto, pois as imagens horizontais enviadas traziam o nome antigo (`HealthThesis`).
 **Próximo:** Usuário rodar `npm run build` e `npm run dev` para validar o visual completo e os 6 posts, e configurar o webhook Sanity → Cloudflare Pages.
 **Arquivos alterados:** `public/assets/logo-icon.png`, `public/favicon.png`, `src/components/Header.astro`, `src/components/Footer.astro`, `src/layouts/BaseLayout.astro`, `.agent/DIARY.md`.
+
+### 2026-12-24 21:32
+**Feito:** Build com dados reais confirmado pelo usuário e marcado em `PROGRESS.md`. Iniciando Fase 3 (Deploy no Cloudflare Pages + Webhook Sanity → Cloudflare Pages).
+**Decisões:** 
+- Configurar Deploy Hook no Cloudflare Pages assim que o projeto for criado para fechar também o webhook automático do Sanity.
+**Próximo:** Usuário revisar e aprovar commit/push para o repositório Git, criar o projeto no Cloudflare Pages (`npm run build`, saída `dist`, `NODE_VERSION=22` + variáveis `PUBLIC_*`) e gerar o Deploy Hook para o webhook do Sanity.
+**Arquivos alterados:** `.agent/PROGRESS.md`, `.agent/DIARY.md`.
 
 ### 2026-12-16 14:46
 **Feito:** Inspecionado o Sanity Studio criado em `studio/` (`projectId: 'l9pc4g4f'`, `dataset: 'production'`). Registrados os schemas `post`, `category` e `blockContent` (com `productCallout` embutido) em `studio/schemaTypes/`, ajustado o título do Studio para `WellnessThesis` em `studio/sanity.config.ts` e validado `tsc --noEmit` em `studio/` com 0 erros.
@@ -122,3 +136,10 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 - Usar apenas o ícone sem texto (3ª imagem) junto ao wordmark `WellnessThesis` em texto, pois as imagens horizontais enviadas traziam o nome antigo (`HealthThesis`).
 **Próximo:** Usuário rodar `npm run build` e `npm run dev` para validar o visual completo e os 6 posts, e configurar o webhook Sanity → Cloudflare Pages.
 **Arquivos alterados:** `public/assets/logo-icon.png`, `public/favicon.png`, `src/components/Header.astro`, `src/components/Footer.astro`, `src/layouts/BaseLayout.astro`, `.agent/DIARY.md`.
+
+### 2026-12-24 21:32
+**Feito:** Build com dados reais confirmado pelo usuário e marcado em `PROGRESS.md`. Iniciando Fase 3 (Deploy no Cloudflare Pages + Webhook Sanity → Cloudflare Pages).
+**Decisões:** 
+- Configurar Deploy Hook no Cloudflare Pages assim que o projeto for criado para fechar também o webhook automático do Sanity.
+**Próximo:** Usuário revisar e aprovar commit/push para o repositório Git, criar o projeto no Cloudflare Pages (`npm run build`, saída `dist`, `NODE_VERSION=22` + variáveis `PUBLIC_*`) e gerar o Deploy Hook para o webhook do Sanity.
+**Arquivos alterados:** `.agent/PROGRESS.md`, `.agent/DIARY.md`.
