@@ -1,5 +1,8 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
+const YOUTUBE_URL_REGEX =
+  /^https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#/].*)?$/;
+
 export const blockContent = defineType({
   name: 'blockContent',
   title: 'Block Content',
@@ -85,6 +88,41 @@ export const blockContent = defineType({
       ],
       preview: {
         select: { title: 'name', media: 'image' },
+      },
+    }),
+    defineArrayMember({
+      name: 'videoEmbed',
+      title: 'YouTube Video Embed',
+      type: 'object',
+      fields: [
+        defineField({
+          name: 'url',
+          title: 'YouTube URL',
+          type: 'string',
+          description:
+            'Accepts youtube.com/watch?v=, youtu.be/, and youtube.com/shorts/ URLs.',
+          validation: (rule) =>
+            rule
+              .required()
+              .regex(YOUTUBE_URL_REGEX, { name: 'YouTube URL' })
+              .error(
+                'Enter a valid YouTube URL (youtube.com/watch?v=, youtu.be/, or youtube.com/shorts/).',
+              ),
+        }),
+        defineField({
+          name: 'caption',
+          title: 'Caption (optional)',
+          type: 'string',
+        }),
+      ],
+      preview: {
+        select: { title: 'caption', subtitle: 'url' },
+        prepare({ title, subtitle }) {
+          return {
+            title: title || 'YouTube Video',
+            subtitle: subtitle || '',
+          };
+        },
       },
     }),
   ],

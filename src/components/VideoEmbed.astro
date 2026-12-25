@@ -1,0 +1,162 @@
+---
+import type { VideoEmbedBlock } from '../lib/schemas';
+
+export interface Props {
+  node?: VideoEmbedBlock;
+  url?: string;
+  caption?: string | null;
+}
+
+const YOUTUBE_ID_REGEX =
+  /^https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#/].*)?$/;
+
+function extractYouTubeId(rawUrl?: string | null): string | null {
+  if (!rawUrl) return null;
+  const match = rawUrl.trim().match(YOUTUBE_ID_REGEX);
+  return match ? match[1] : null;
+}
+
+const { node } = Astro.props;
+const url = node?.url ?? Astro.props.url ?? '';
+const caption = node?.caption ?? Astro.props.caption ?? null;
+const videoId = extractYouTubeId(url);
+const isShorts = /\/shorts\//i.test(url);
+const playTitle = caption?.trim() || 'Play YouTube video';
+---
+
+{
+  videoId && (
+    <figure class:list={['video-embed', { 'video-embed--shorts': isShorts }]}>
+      <div class="video-embed__frame">
+        <button
+          type="button"
+          class="video-embed__trigger"
+          data-video-id={videoId}
+          data-video-title={playTitle}
+          aria-label={`Play video: ${playTitle}`}
+        >
+          <img
+            src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+            alt={playTitle}
+            width="480"
+            height="360"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="video-embed__play" aria-hidden="true">
+            <svg viewBox="0 0 68 48" width="68" height="48">
+              <path
+                class="video-embed__play-bg"
+                d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+              />
+              <path d="M45 24 27 14v20" fill="#ffffff" />
+            </svg>
+          </span>
+        </button>
+      </div>
+      {caption && <figcaption class="video-embed__caption">{caption}</figcaption>}
+    </figure>
+  )
+}
+
+<script>
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest('.video-embed__trigger');
+    if (!(button instanceof HTMLButtonElement)) return;
+
+    const videoId = button.dataset.videoId;
+    if (!videoId) return;
+
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1`;
+    iframe.title = button.dataset.videoTitle || 'YouTube video player';
+    iframe.allow =
+      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.className = 'video-embed__iframe';
+
+    button.replaceWith(iframe);
+  });
+</script>
+
+<style>
+  .video-embed {
+    margin: 1.75rem auto;
+    width: 100%;
+    max-width: 44rem;
+  }
+
+  .video-embed--shorts {
+    max-width: 36rem;
+  }
+
+  .video-embed__frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background-color: var(--color-navy);
+    border: 1px solid var(--color-border);
+  }
+
+  .video-embed__trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .video-embed__trigger img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-embed__play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(11, 22, 35, 0.25);
+    transition: background-color 0.2s ease;
+  }
+
+  .video-embed__play-bg {
+    fill: rgba(11, 22, 35, 0.85);
+    transition: fill 0.2s ease;
+  }
+
+  .video-embed__trigger:hover .video-embed__play,
+  .video-embed__trigger:focus-visible .video-embed__play {
+    background: rgba(11, 22, 35, 0.12);
+  }
+
+  .video-embed__trigger:hover .video-embed__play-bg,
+  .video-embed__trigger:focus-visible .video-embed__play-bg {
+    fill: var(--color-accent);
+  }
+
+  .video-embed__frame :global(.video-embed__iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video-embed__caption {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+</style>

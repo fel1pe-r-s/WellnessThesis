@@ -3,6 +3,7 @@ import { PortableText } from 'astro-portabletext';
 import PostLayout from '../../layouts/PostLayout.astro';
 import ProductCallout from '../../components/ProductCallout.astro';
 import PortableTextImage from '../../components/PortableTextImage.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
 import { getAllPostSlugs, getPostBySlug } from '../../lib/sanity';
 
 export async function getStaticPaths() {
@@ -27,6 +28,7 @@ const components = {
   type: {
     productCallout: ProductCallout,
     image: PortableTextImage,
+    videoEmbed: VideoEmbed,
   },
 };
 ---

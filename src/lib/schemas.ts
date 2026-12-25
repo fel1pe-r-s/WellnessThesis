@@ -46,6 +46,13 @@ export const productCalloutBlockSchema = z.object({
   price: z.string().nullish(),
 });
 
+export const videoEmbedBlockSchema = z.object({
+  _type: z.literal('videoEmbed'),
+  _key: z.string().optional(),
+  url: z.string(),
+  caption: z.string().nullish(),
+});
+
 const genericBlockSchema = z.record(z.string(), z.unknown());
 
 export const postSummarySchema = z.object({
@@ -61,12 +68,19 @@ export const postSummarySchema = z.object({
 
 export const postDetailSchema = postSummarySchema.extend({
   body: z
-    .array(z.union([productCalloutBlockSchema, genericBlockSchema]))
+    .array(
+      z.union([
+        productCalloutBlockSchema,
+        videoEmbedBlockSchema,
+        genericBlockSchema,
+      ]),
+    )
     .default([]),
 });
 
 export type SanityImage = z.infer<typeof sanityImageSchema>;
 export type Category = z.infer<typeof categorySchema>;
 export type ProductCalloutBlock = z.infer<typeof productCalloutBlockSchema>;
+export type VideoEmbedBlock = z.infer<typeof videoEmbedBlockSchema>;
 export type PostSummary = z.infer<typeof postSummarySchema>;
 export type PostDetail = z.infer<typeof postDetailSchema>;

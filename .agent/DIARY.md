@@ -30,6 +30,13 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 **Próximo:** Usuário commitar (`wrangler.jsonc`, `.agent/PROGRESS.md`, `.agent/DIARY.md`), dar `git push` e concluir o deploy no Cloudflare (`npm run build` + `npx wrangler deploy`).
 **Arquivos alterados:** `wrangler.jsonc`, `.agent/DIARY.md`.
 
+### 2026-12-24 22:17
+**Feito:** Atualizado o e-mail de contato para `contato@wellnessthesis.com` em `src/pages/contact.astro` e `src/pages/privacy-policy.astro`.
+**Decisões:** 
+- Manter endereço único de contato em todas as páginas institucionais.
+**Próximo:** Usuário revisar, commitar e enviar para o Git (`git push`) junto com a conferência do deploy no Cloudflare.
+**Arquivos alterados:** `src/pages/contact.astro`, `src/pages/privacy-policy.astro`, `.agent/DIARY.md`.
+
 ### 2026-12-16 15:24
 **Feito:** Aplicado o design visual original do WellnessThesis com base no print enviado pelo usuário: paleta verde (`#569e14`/`#65c914`) + navy escuro (`#0b1623`), títulos serifados + labels sans-serif, `Header.astro` com wordmark verde e pill CTA, Home (`src/pages/index.astro`) com Hero Featured Insight ("Read Full Research"), faixa escura "CURATED SOLUTIONS" preparada para produtos Amazon (sem Mitolyn), grid "Recent Insights" ("Explore More" + "Continue Exploration") e barra lateral (bloco Amazon Associates + lista de posts recentes). Adicionado JSON-LD `Article` e disclosure automático apenas em posts com `productCallout` em `PostLayout.astro` / `post/[slug].astro`. Removidas todas as menções ao ClickBank dos textos de disclosure e privacidade (foco 100% Amazon Associates).
 **Decisões:** 
@@ -58,6 +65,13 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 - Seguir o padrão atual da documentação Cloudflare/Astro (`Workers with Static Assets` + `wrangler.jsonc`) para site 100% estático.
 **Próximo:** Usuário commitar (`wrangler.jsonc`, `.agent/PROGRESS.md`, `.agent/DIARY.md`), dar `git push` e concluir o deploy no Cloudflare (`npm run build` + `npx wrangler deploy`).
 **Arquivos alterados:** `wrangler.jsonc`, `.agent/DIARY.md`.
+
+### 2026-12-24 22:17
+**Feito:** Atualizado o e-mail de contato para `contato@wellnessthesis.com` em `src/pages/contact.astro` e `src/pages/privacy-policy.astro`.
+**Decisões:** 
+- Manter endereço único de contato em todas as páginas institucionais.
+**Próximo:** Usuário revisar, commitar e enviar para o Git (`git push`) junto com a conferência do deploy no Cloudflare.
+**Arquivos alterados:** `src/pages/contact.astro`, `src/pages/privacy-policy.astro`, `.agent/DIARY.md`.
 
 ### 2026-12-16 14:09
 **Feito:** Concluída a implementação dos itens 3 a 10 da Fase 1: estrutura de pastas (`src/components/ui/`, `src/layouts/`, `src/lib/`, `src/pages/`, `src/styles/`, `public/assets/`), `src/lib/env.ts` com validação Zod (`PUBLIC_SANITY_PROJECT_ID`, `PUBLIC_SANITY_DATASET`, `PUBLIC_GA_MEASUREMENT_ID`), `.env.example`, `.gitignore` atualizado (`.env`, `.env.*`, `!.env.example`, `/dist`, `/.astro/`), `package.json` renomeado para `wellness-thesis`, `astro.config.mjs` com `@astrojs/sitemap` (`site: 'https://wellnessthesis.com'`), `public/robots.txt`, `src/styles/global.css`, `src/components/SEO.astro`, `src/components/Header.astro`, `src/components/Footer.astro`, `src/components/AffiliateDisclosure.astro`, `src/layouts/BaseLayout.astro`, atualização de `src/pages/index.astro` e criação das 4 páginas institucionais (`/about`, `/contact`, `/privacy-policy`, `/affiliate-disclosure`). Testado `src/lib/env.ts` diretamente em Node (falha sem variáveis obrigatórias e passa com variáveis válidas) e `git check-ignore` para `.env`/`.env.local`/`.env.example`.
@@ -83,6 +97,13 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 **Próximo:** Usuário commitar (`wrangler.jsonc`, `.agent/PROGRESS.md`, `.agent/DIARY.md`), dar `git push` e concluir o deploy no Cloudflare (`npm run build` + `npx wrangler deploy`).
 **Arquivos alterados:** `wrangler.jsonc`, `.agent/DIARY.md`.
 
+### 2026-12-24 22:17
+**Feito:** Atualizado o e-mail de contato para `contato@wellnessthesis.com` em `src/pages/contact.astro` e `src/pages/privacy-policy.astro`.
+**Decisões:** 
+- Manter endereço único de contato em todas as páginas institucionais.
+**Próximo:** Usuário revisar, commitar e enviar para o Git (`git push`) junto com a conferência do deploy no Cloudflare.
+**Arquivos alterados:** `src/pages/contact.astro`, `src/pages/privacy-policy.astro`, `.agent/DIARY.md`.
+
 ### 2026-12-16 15:24
 **Feito:** Aplicado o design visual original do WellnessThesis com base no print enviado pelo usuário: paleta verde (`#569e14`/`#65c914`) + navy escuro (`#0b1623`), títulos serifados + labels sans-serif, `Header.astro` com wordmark verde e pill CTA, Home (`src/pages/index.astro`) com Hero Featured Insight ("Read Full Research"), faixa escura "CURATED SOLUTIONS" preparada para produtos Amazon (sem Mitolyn), grid "Recent Insights" ("Explore More" + "Continue Exploration") e barra lateral (bloco Amazon Associates + lista de posts recentes). Adicionado JSON-LD `Article` e disclosure automático apenas em posts com `productCallout` em `PostLayout.astro` / `post/[slug].astro`. Removidas todas as menções ao ClickBank dos textos de disclosure e privacidade (foco 100% Amazon Associates).
 **Decisões:** 
@@ -111,6 +132,13 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 - Seguir o padrão atual da documentação Cloudflare/Astro (`Workers with Static Assets` + `wrangler.jsonc`) para site 100% estático.
 **Próximo:** Usuário commitar (`wrangler.jsonc`, `.agent/PROGRESS.md`, `.agent/DIARY.md`), dar `git push` e concluir o deploy no Cloudflare (`npm run build` + `npx wrangler deploy`).
 **Arquivos alterados:** `wrangler.jsonc`, `.agent/DIARY.md`.
+
+### 2026-12-24 22:17
+**Feito:** Atualizado o e-mail de contato para `contato@wellnessthesis.com` em `src/pages/contact.astro` e `src/pages/privacy-policy.astro`.
+**Decisões:** 
+- Manter endereço único de contato em todas as páginas institucionais.
+**Próximo:** Usuário revisar, commitar e enviar para o Git (`git push`) junto com a conferência do deploy no Cloudflare.
+**Arquivos alterados:** `src/pages/contact.astro`, `src/pages/privacy-policy.astro`, `.agent/DIARY.md`.
 
 ### 2026-12-16 14:46
 **Feito:** Inspecionado o Sanity Studio criado em `studio/` (`projectId: 'l9pc4g4f'`, `dataset: 'production'`). Registrados os schemas `post`, `category` e `blockContent` (com `productCallout` embutido) em `studio/schemaTypes/`, ajustado o título do Studio para `WellnessThesis` em `studio/sanity.config.ts` e validado `tsc --noEmit` em `studio/` com 0 erros.
@@ -157,6 +185,13 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 **Próximo:** Usuário commitar (`wrangler.jsonc`, `.agent/PROGRESS.md`, `.agent/DIARY.md`), dar `git push` e concluir o deploy no Cloudflare (`npm run build` + `npx wrangler deploy`).
 **Arquivos alterados:** `wrangler.jsonc`, `.agent/DIARY.md`.
 
+### 2026-12-24 22:17
+**Feito:** Atualizado o e-mail de contato para `contato@wellnessthesis.com` em `src/pages/contact.astro` e `src/pages/privacy-policy.astro`.
+**Decisões:** 
+- Manter endereço único de contato em todas as páginas institucionais.
+**Próximo:** Usuário revisar, commitar e enviar para o Git (`git push`) junto com a conferência do deploy no Cloudflare.
+**Arquivos alterados:** `src/pages/contact.astro`, `src/pages/privacy-policy.astro`, `.agent/DIARY.md`.
+
 ### 2026-12-16 15:24
 **Feito:** Aplicado o design visual original do WellnessThesis com base no print enviado pelo usuário: paleta verde (`#569e14`/`#65c914`) + navy escuro (`#0b1623`), títulos serifados + labels sans-serif, `Header.astro` com wordmark verde e pill CTA, Home (`src/pages/index.astro`) com Hero Featured Insight ("Read Full Research"), faixa escura "CURATED SOLUTIONS" preparada para produtos Amazon (sem Mitolyn), grid "Recent Insights" ("Explore More" + "Continue Exploration") e barra lateral (bloco Amazon Associates + lista de posts recentes). Adicionado JSON-LD `Article` e disclosure automático apenas em posts com `productCallout` em `PostLayout.astro` / `post/[slug].astro`. Removidas todas as menções ao ClickBank dos textos de disclosure e privacidade (foco 100% Amazon Associates).
 **Decisões:** 
@@ -185,3 +220,19 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 - Seguir o padrão atual da documentação Cloudflare/Astro (`Workers with Static Assets` + `wrangler.jsonc`) para site 100% estático.
 **Próximo:** Usuário commitar (`wrangler.jsonc`, `.agent/PROGRESS.md`, `.agent/DIARY.md`), dar `git push` e concluir o deploy no Cloudflare (`npm run build` + `npx wrangler deploy`).
 **Arquivos alterados:** `wrangler.jsonc`, `.agent/DIARY.md`.
+
+### 2026-12-24 22:17
+**Feito:** Atualizado o e-mail de contato para `contato@wellnessthesis.com` em `src/pages/contact.astro` e `src/pages/privacy-policy.astro`.
+**Decisões:** 
+- Manter endereço único de contato em todas as páginas institucionais.
+**Próximo:** Usuário revisar, commitar e enviar para o Git (`git push`) junto com a conferência do deploy no Cloudflare.
+**Arquivos alterados:** `src/pages/contact.astro`, `src/pages/privacy-policy.astro`, `.agent/DIARY.md`.
+
+
+### 2026-12-24 22:32
+**Feito:** Adicionado suporte a vídeo embed do YouTube sem custo de banda no Sanity: bloco `videoEmbed` (`url` validado por regex para `watch?v=`, `youtu.be/` e `shorts/` + `caption` opcional) em `studio/schemaTypes/blockContent.ts`, `videoEmbedBlockSchema` em `src/lib/schemas.ts`, componente facade `src/components/VideoEmbed.astro` (thumbnail `i.ytimg.com/vi/ID/hqdefault.jpg` + iframe `youtube-nocookie.com/embed/ID?autoplay=1` carregado apenas no clique, 16:9 responsivo) registrado em `src/pages/post/[slug].astro`, e arquivo de rascunho `scripts/.tmp/draft-video-example.ndjson` (`drafts.example-how-video-embeds-work`, não publicado). Validados `tsc --noEmit` no `studio/` (0 erros), regex do YouTube e schema Zod em Node.
+**Decisões:** 
+- Usar facade com thumbnail + botão play sem `<iframe>` no load inicial para preservar performance/CWV e compatibilidade com AdSense.
+- Gerar o post de exemplo como NDJSON com `_id` prefixado por `drafts.` para importação como rascunho sem publicar.
+**Próximo:** Usuário rodar `npx sanity schemas deploy` e importar `draft-video-example.ndjson` em `studio/`, testar no Studio/preview e aprovar commit.
+**Arquivos alterados:** `studio/schemaTypes/blockContent.ts`, `src/lib/schemas.ts`, `src/components/VideoEmbed.astro`, `src/pages/post/[slug].astro`, `scripts/.tmp/draft-video-example.ndjson`, `.agent/DIARY.md`.
