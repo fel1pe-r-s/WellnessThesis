@@ -236,3 +236,17 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 - Gerar o post de exemplo como NDJSON com `_id` prefixado por `drafts.` para importação como rascunho sem publicar.
 **Próximo:** Usuário rodar `npx sanity schemas deploy` e importar `draft-video-example.ndjson` em `studio/`, testar no Studio/preview e aprovar commit.
 **Arquivos alterados:** `studio/schemaTypes/blockContent.ts`, `src/lib/schemas.ts`, `src/components/VideoEmbed.astro`, `src/pages/post/[slug].astro`, `scripts/.tmp/draft-video-example.ndjson`, `.agent/DIARY.md`.
+
+
+### 2026-12-24 22:50
+**Feito:** Aplicadas todas as correções da auditoria YMYL/autoridade médica e checklist técnico de SEO sem alterar design ou rotas:
+- Home/Global (`Header.astro`, `Footer.astro`, `AffiliateDisclosure.astro`, `ProductCallout.astro`, `index.astro`): removidas referências a "Evidence-Informed", "LATEST RESEARCH", "CURATED SOLUTIONS" e "we/our"; substituídos por tom pessoal ("Personal notes on wellness, fitness & nutrition", "Latest Posts", "Products I Mention", "Gear I Use or Like", "I/my").
+- Rodapé global atualizado com o aviso obrigatório em todas as páginas + disclosure inline dentro de `ProductCallout.astro`.
+- `/about` (`src/pages/about.astro`): reescrito em primeira pessoa (Felipe) deixando explícito não ser profissional de saúde, mantendo o Medical Disclaimer.
+- Posts (`PostLayout.astro`): adicionado aviso no topo antes do conteúdo ("Personal experience only — I'm not a medical professional and this is not medical advice.").
+- `scripts/migrate-wp.mjs`: filtro automático para remover parágrafos/links de Mitolyn e `clickbank.net` presentes nos 4 posts migrados do WordPress.
+- SEO técnico: criado `src/pages/sitemap.xml.ts` (200 em `/sitemap.xml` com URLs `https://wellnessthesis.com/`), atualizado `public/robots.txt` (`Sitemap: https://wellnessthesis.com/sitemap.xml`) e criado `public/_redirects` com redirects 301 dos slugs raiz do WordPress para `/post/<slug>`.
+**Decisões:** 
+- Manter `/sitemap.xml` como endpoint Astro dedicado além do `@astrojs/sitemap` (`sitemap-index.xml`) para garantir 200 em ambos os caminhos.
+**Próximo:** Usuário validar `npm run build`, reimportar os posts limpos no Sanity (ou editar os 4 posts no Studio para remover menções a Mitolyn/dosagem), testar os endpoints no deploy `workers.dev` e aprovar o commit.
+**Arquivos alterados:** `src/components/Header.astro`, `src/components/Footer.astro`, `src/components/AffiliateDisclosure.astro`, `src/components/ProductCallout.astro`, `src/layouts/PostLayout.astro`, `src/pages/index.astro`, `src/pages/about.astro`, `src/pages/contact.astro`, `src/pages/privacy-policy.astro`, `src/pages/affiliate-disclosure.astro`, `src/pages/sitemap.xml.ts`, `public/robots.txt`, `public/_redirects`, `scripts/migrate-wp.mjs`, `.agent/DIARY.md`.

@@ -29,8 +29,8 @@ const featuredImageUrl = featuredPost?.mainImage?.asset?._ref
 ---
 
 <BaseLayout
-  title="WellnessThesis — Evidence-Informed Wellness, Fitness & Nutrition"
-  description="Practical, research-backed guides on nutrition, fitness, metabolic health, and everyday wellness."
+  title="WellnessThesis — Personal Notes on Wellness, Fitness & Nutrition"
+  description="Personal notes on wellness, fitness, and nutrition from my own daily routine."
 >
   <!-- 1. Featured Hero Card -->
   {
@@ -74,7 +74,7 @@ const featuredImageUrl = featuredPost?.mainImage?.asset?._ref
                 <p class="hero-excerpt">{featuredPost.excerpt}</p>
               )}
               <a class="hero-cta" href={`/post/${featuredPost.slug}`}>
-                Read Full Research &rarr;
+                Read Full Post &rarr;
               </a>
             </div>
           </article>
@@ -83,14 +83,14 @@ const featuredImageUrl = featuredPost?.mainImage?.asset?._ref
     )
   }
 
-  <!-- 2. Dark "Curated Solutions" Band (prepared for Amazon Associates products) -->
+  <!-- 2. Dark "Products I Mention" Band (prepared for Amazon Associates products) -->
   <section class="curated-band" aria-labelledby="curated-heading">
     <div class="container">
       <div class="curated-header">
         <div>
           <p class="curated-eyebrow">Amazon Selection</p>
           <h2 id="curated-heading" class="curated-title">
-            CURATED <span>SOLUTIONS</span>
+            PRODUCTS I <span>MENTION</span>
           </h2>
         </div>
       </div>
@@ -98,11 +98,11 @@ const featuredImageUrl = featuredPost?.mainImage?.asset?._ref
       <div class="curated-grid">
         <article class="curated-card curated-card--empty">
           <span class="curated-card__tag">Amazon Associates</span>
-          <h3>Recommended Wellness &amp; Fitness Gear</h3>
+          <h3>Gear I Use or Like</h3>
           <p>
-            Our curated Amazon product recommendations are being updated.
-            Every item featured here or inside our research articles is selected
-            independently and linked through Amazon.com.
+            My list of Amazon wellness and fitness gear is being updated.
+            Any product I link here or inside my posts goes to Amazon.com as an
+            affiliate link.
           </p>
           <a class="curated-card__btn" href="/affiliate-disclosure">
             View Affiliate Policy &rarr;
@@ -122,12 +122,12 @@ const featuredImageUrl = featuredPost?.mainImage?.asset?._ref
       <div class="insights-main">
         <div class="section-head">
           <h2 id="insights-heading">Recent Insights</h2>
-          <span class="section-pill">Latest Research</span>
+          <span class="section-pill">Latest Posts</span>
         </div>
 
         {
           remainingPosts.length === 0 ? (
-            <p class="muted">More research articles coming soon.</p>
+            <p class="muted">More posts coming soon.</p>
           ) : (
             <ul class="post-grid">
               {remainingPosts.map((post) => {
@@ -197,14 +197,14 @@ const featuredImageUrl = featuredPost?.mainImage?.asset?._ref
       <aside class="insights-sidebar" aria-label="Sidebar">
         <div class="sidebar-spotlight">
           <span class="eyebrow-pill">Amazon Associates</span>
-          <h3>Evidence-Based Essentials</h3>
+          <h3>Gear I Use or Like</h3>
           <p>
             WellnessThesis participates in the Amazon Associates Program. When
-            we recommend supplements or gear inside our guides, links go
+            I mention gear or supplements I like in my posts, links go
             directly to Amazon.com.
           </p>
           <a class="sidebar-spotlight__cta" href="/affiliate-disclosure">
-            How We Review &amp; Disclose
+            How I Disclose Links
           </a>
         </div>
 

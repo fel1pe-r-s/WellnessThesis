@@ -68,14 +68,21 @@ export function convertHtmlToPortableText(html) {
     ],
   });
 
-  // Drop empty paragraph blocks produced by stray <p>&nbsp;</p> in WordPress
+  // Drop empty paragraph blocks and legacy Mitolyn/ClickBank promotional blocks
   return blocks.filter((block) => {
     if (block._type !== 'block' || !Array.isArray(block.children)) return true;
     const text = block.children
       .map((child) => (typeof child.text === 'string' ? child.text : ''))
       .join('')
       .trim();
-    return text.length > 0;
+    if (!text.length) return false;
+    const hasClickBankMark =
+      Array.isArray(block.markDefs) &&
+      block.markDefs.some(
+        (def) => typeof def?.href === 'string' && /clickbank\.net/i.test(def.href),
+      );
+    if (/mitolyn/i.test(text) || hasClickBankMark) return false;
+    return true;
   });
 }
 
