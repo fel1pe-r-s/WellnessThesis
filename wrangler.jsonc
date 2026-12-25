@@ -1,0 +1,7 @@
+{
+  "name": "wellness-thesis",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./dist"
+  }
+}

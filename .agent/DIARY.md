@@ -23,6 +23,13 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 **Próximo:** Aguardar o usuário executar os comandos manuais e confirmar; em seguida definir a estrutura completa de pastas, criar `src/lib/env.ts`, `.env.example`, `.gitignore`, `SEO.astro`, `BaseLayout.astro`, `Footer.astro`, `AffiliateDisclosure.astro`, `robots.txt`, `astro.config.mjs` e as 4 páginas institucionais.
 **Arquivos alterados:** `.agent/PROGRESS.md`, `.agent/DIARY.md`.
 
+### 2026-12-24 21:43
+**Feito:** Criado `wrangler.jsonc` na raiz apontando `assets.directory` para `./dist` para deploy estático via Cloudflare Workers with Static Assets (`npx wrangler deploy`), sem necessidade do adapter `@astrojs/cloudflare`.
+**Decisões:** 
+- Seguir o padrão atual da documentação Cloudflare/Astro (`Workers with Static Assets` + `wrangler.jsonc`) para site 100% estático.
+**Próximo:** Usuário commitar (`wrangler.jsonc`, `.agent/PROGRESS.md`, `.agent/DIARY.md`), dar `git push` e concluir o deploy no Cloudflare (`npm run build` + `npx wrangler deploy`).
+**Arquivos alterados:** `wrangler.jsonc`, `.agent/DIARY.md`.
+
 ### 2026-12-16 15:24
 **Feito:** Aplicado o design visual original do WellnessThesis com base no print enviado pelo usuário: paleta verde (`#569e14`/`#65c914`) + navy escuro (`#0b1623`), títulos serifados + labels sans-serif, `Header.astro` com wordmark verde e pill CTA, Home (`src/pages/index.astro`) com Hero Featured Insight ("Read Full Research"), faixa escura "CURATED SOLUTIONS" preparada para produtos Amazon (sem Mitolyn), grid "Recent Insights" ("Explore More" + "Continue Exploration") e barra lateral (bloco Amazon Associates + lista de posts recentes). Adicionado JSON-LD `Article` e disclosure automático apenas em posts com `productCallout` em `PostLayout.astro` / `post/[slug].astro`. Removidas todas as menções ao ClickBank dos textos de disclosure e privacidade (foco 100% Amazon Associates).
 **Decisões:** 
@@ -44,6 +51,13 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 - Configurar Deploy Hook no Cloudflare Pages assim que o projeto for criado para fechar também o webhook automático do Sanity.
 **Próximo:** Usuário revisar e aprovar commit/push para o repositório Git, criar o projeto no Cloudflare Pages (`npm run build`, saída `dist`, `NODE_VERSION=22` + variáveis `PUBLIC_*`) e gerar o Deploy Hook para o webhook do Sanity.
 **Arquivos alterados:** `.agent/PROGRESS.md`, `.agent/DIARY.md`.
+
+### 2026-12-24 21:43
+**Feito:** Criado `wrangler.jsonc` na raiz apontando `assets.directory` para `./dist` para deploy estático via Cloudflare Workers with Static Assets (`npx wrangler deploy`), sem necessidade do adapter `@astrojs/cloudflare`.
+**Decisões:** 
+- Seguir o padrão atual da documentação Cloudflare/Astro (`Workers with Static Assets` + `wrangler.jsonc`) para site 100% estático.
+**Próximo:** Usuário commitar (`wrangler.jsonc`, `.agent/PROGRESS.md`, `.agent/DIARY.md`), dar `git push` e concluir o deploy no Cloudflare (`npm run build` + `npx wrangler deploy`).
+**Arquivos alterados:** `wrangler.jsonc`, `.agent/DIARY.md`.
 
 ### 2026-12-16 14:09
 **Feito:** Concluída a implementação dos itens 3 a 10 da Fase 1: estrutura de pastas (`src/components/ui/`, `src/layouts/`, `src/lib/`, `src/pages/`, `src/styles/`, `public/assets/`), `src/lib/env.ts` com validação Zod (`PUBLIC_SANITY_PROJECT_ID`, `PUBLIC_SANITY_DATASET`, `PUBLIC_GA_MEASUREMENT_ID`), `.env.example`, `.gitignore` atualizado (`.env`, `.env.*`, `!.env.example`, `/dist`, `/.astro/`), `package.json` renomeado para `wellness-thesis`, `astro.config.mjs` com `@astrojs/sitemap` (`site: 'https://wellnessthesis.com'`), `public/robots.txt`, `src/styles/global.css`, `src/components/SEO.astro`, `src/components/Header.astro`, `src/components/Footer.astro`, `src/components/AffiliateDisclosure.astro`, `src/layouts/BaseLayout.astro`, atualização de `src/pages/index.astro` e criação das 4 páginas institucionais (`/about`, `/contact`, `/privacy-policy`, `/affiliate-disclosure`). Testado `src/lib/env.ts` diretamente em Node (falha sem variáveis obrigatórias e passa com variáveis válidas) e `git check-ignore` para `.env`/`.env.local`/`.env.example`.
@@ -62,6 +76,13 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 **Próximo:** Aguardar revisão/aprovação do usuário para commit da Fase 1 e iniciar Fase 2 (criação manual do projeto Sanity e anotação de Project ID / Dataset).
 **Arquivos alterados:** `.agent/PROGRESS.md`, `.agent/DIARY.md`.
 
+### 2026-12-24 21:43
+**Feito:** Criado `wrangler.jsonc` na raiz apontando `assets.directory` para `./dist` para deploy estático via Cloudflare Workers with Static Assets (`npx wrangler deploy`), sem necessidade do adapter `@astrojs/cloudflare`.
+**Decisões:** 
+- Seguir o padrão atual da documentação Cloudflare/Astro (`Workers with Static Assets` + `wrangler.jsonc`) para site 100% estático.
+**Próximo:** Usuário commitar (`wrangler.jsonc`, `.agent/PROGRESS.md`, `.agent/DIARY.md`), dar `git push` e concluir o deploy no Cloudflare (`npm run build` + `npx wrangler deploy`).
+**Arquivos alterados:** `wrangler.jsonc`, `.agent/DIARY.md`.
+
 ### 2026-12-16 15:24
 **Feito:** Aplicado o design visual original do WellnessThesis com base no print enviado pelo usuário: paleta verde (`#569e14`/`#65c914`) + navy escuro (`#0b1623`), títulos serifados + labels sans-serif, `Header.astro` com wordmark verde e pill CTA, Home (`src/pages/index.astro`) com Hero Featured Insight ("Read Full Research"), faixa escura "CURATED SOLUTIONS" preparada para produtos Amazon (sem Mitolyn), grid "Recent Insights" ("Explore More" + "Continue Exploration") e barra lateral (bloco Amazon Associates + lista de posts recentes). Adicionado JSON-LD `Article` e disclosure automático apenas em posts com `productCallout` em `PostLayout.astro` / `post/[slug].astro`. Removidas todas as menções ao ClickBank dos textos de disclosure e privacidade (foco 100% Amazon Associates).
 **Decisões:** 
@@ -83,6 +104,13 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 - Configurar Deploy Hook no Cloudflare Pages assim que o projeto for criado para fechar também o webhook automático do Sanity.
 **Próximo:** Usuário revisar e aprovar commit/push para o repositório Git, criar o projeto no Cloudflare Pages (`npm run build`, saída `dist`, `NODE_VERSION=22` + variáveis `PUBLIC_*`) e gerar o Deploy Hook para o webhook do Sanity.
 **Arquivos alterados:** `.agent/PROGRESS.md`, `.agent/DIARY.md`.
+
+### 2026-12-24 21:43
+**Feito:** Criado `wrangler.jsonc` na raiz apontando `assets.directory` para `./dist` para deploy estático via Cloudflare Workers with Static Assets (`npx wrangler deploy`), sem necessidade do adapter `@astrojs/cloudflare`.
+**Decisões:** 
+- Seguir o padrão atual da documentação Cloudflare/Astro (`Workers with Static Assets` + `wrangler.jsonc`) para site 100% estático.
+**Próximo:** Usuário commitar (`wrangler.jsonc`, `.agent/PROGRESS.md`, `.agent/DIARY.md`), dar `git push` e concluir o deploy no Cloudflare (`npm run build` + `npx wrangler deploy`).
+**Arquivos alterados:** `wrangler.jsonc`, `.agent/DIARY.md`.
 
 ### 2026-12-16 14:46
 **Feito:** Inspecionado o Sanity Studio criado em `studio/` (`projectId: 'l9pc4g4f'`, `dataset: 'production'`). Registrados os schemas `post`, `category` e `blockContent` (com `productCallout` embutido) em `studio/schemaTypes/`, ajustado o título do Studio para `WellnessThesis` em `studio/sanity.config.ts` e validado `tsc --noEmit` em `studio/` com 0 erros.
@@ -122,6 +150,13 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 **Próximo:** Usuário validar `npm run build` com os dados reais do Sanity (gerando as 6 páginas `/post/<slug>` + `sitemap-0.xml`), e configurar o webhook Sanity → Cloudflare Pages (Deploy Hook).
 **Arquivos alterados:** `.agent/PROGRESS.md`, `.agent/DIARY.md`.
 
+### 2026-12-24 21:43
+**Feito:** Criado `wrangler.jsonc` na raiz apontando `assets.directory` para `./dist` para deploy estático via Cloudflare Workers with Static Assets (`npx wrangler deploy`), sem necessidade do adapter `@astrojs/cloudflare`.
+**Decisões:** 
+- Seguir o padrão atual da documentação Cloudflare/Astro (`Workers with Static Assets` + `wrangler.jsonc`) para site 100% estático.
+**Próximo:** Usuário commitar (`wrangler.jsonc`, `.agent/PROGRESS.md`, `.agent/DIARY.md`), dar `git push` e concluir o deploy no Cloudflare (`npm run build` + `npx wrangler deploy`).
+**Arquivos alterados:** `wrangler.jsonc`, `.agent/DIARY.md`.
+
 ### 2026-12-16 15:24
 **Feito:** Aplicado o design visual original do WellnessThesis com base no print enviado pelo usuário: paleta verde (`#569e14`/`#65c914`) + navy escuro (`#0b1623`), títulos serifados + labels sans-serif, `Header.astro` com wordmark verde e pill CTA, Home (`src/pages/index.astro`) com Hero Featured Insight ("Read Full Research"), faixa escura "CURATED SOLUTIONS" preparada para produtos Amazon (sem Mitolyn), grid "Recent Insights" ("Explore More" + "Continue Exploration") e barra lateral (bloco Amazon Associates + lista de posts recentes). Adicionado JSON-LD `Article` e disclosure automático apenas em posts com `productCallout` em `PostLayout.astro` / `post/[slug].astro`. Removidas todas as menções ao ClickBank dos textos de disclosure e privacidade (foco 100% Amazon Associates).
 **Decisões:** 
@@ -143,3 +178,10 @@ Append-only. Sempre adicione no final. Serve para retomar após limite de tokens
 - Configurar Deploy Hook no Cloudflare Pages assim que o projeto for criado para fechar também o webhook automático do Sanity.
 **Próximo:** Usuário revisar e aprovar commit/push para o repositório Git, criar o projeto no Cloudflare Pages (`npm run build`, saída `dist`, `NODE_VERSION=22` + variáveis `PUBLIC_*`) e gerar o Deploy Hook para o webhook do Sanity.
 **Arquivos alterados:** `.agent/PROGRESS.md`, `.agent/DIARY.md`.
+
+### 2026-12-24 21:43
+**Feito:** Criado `wrangler.jsonc` na raiz apontando `assets.directory` para `./dist` para deploy estático via Cloudflare Workers with Static Assets (`npx wrangler deploy`), sem necessidade do adapter `@astrojs/cloudflare`.
+**Decisões:** 
+- Seguir o padrão atual da documentação Cloudflare/Astro (`Workers with Static Assets` + `wrangler.jsonc`) para site 100% estático.
+**Próximo:** Usuário commitar (`wrangler.jsonc`, `.agent/PROGRESS.md`, `.agent/DIARY.md`), dar `git push` e concluir o deploy no Cloudflare (`npm run build` + `npx wrangler deploy`).
+**Arquivos alterados:** `wrangler.jsonc`, `.agent/DIARY.md`.
